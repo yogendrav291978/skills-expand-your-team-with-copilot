@@ -519,6 +519,16 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
+    // Build social sharing links
+    const pageUrl = window.location.origin + window.location.pathname;
+    const shareText = `Check out "${name}" at Mergington High School! ${details.description} (${formattedSchedule})`;
+    const shareLinks = {
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}&quote=${encodeURIComponent(shareText)}`,
+      x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`,
+      whatsapp: `https://wa.me/?text=${encodeURIComponent(shareText + " " + pageUrl)}`,
+      email: `mailto:?subject=${encodeURIComponent("Join " + name + "!")}&body=${encodeURIComponent(shareText + "\n\n" + pageUrl)}`,
+    };
+
     activityCard.innerHTML = `
       ${tagHtml}
       <h4>${name}</h4>
@@ -552,6 +562,14 @@ document.addEventListener("DOMContentLoaded", () => {
             .join("")}
         </ul>
       </div>
+      <div class="share-buttons">
+        <span class="share-label">Share:</span>
+        <a class="share-button" href="${shareLinks.facebook}" target="_blank" rel="noopener noreferrer" title="Share on Facebook" aria-label="Share ${name} on Facebook">f</a>
+        <a class="share-button" href="${shareLinks.x}" target="_blank" rel="noopener noreferrer" title="Share on X" aria-label="Share ${name} on X">𝕏</a>
+        <a class="share-button" href="${shareLinks.whatsapp}" target="_blank" rel="noopener noreferrer" title="Share on WhatsApp" aria-label="Share ${name} on WhatsApp">W</a>
+        <a class="share-button" href="${shareLinks.email}" title="Share by email" aria-label="Share ${name} by email">✉</a>
+        <button type="button" class="share-button copy-link-button" title="Copy link" aria-label="Copy link to ${name}">🔗</button>
+      </div>
       <div class="activity-card-actions">
         ${
           currentUser
@@ -570,6 +588,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       </div>
     `;
+
+    // Copy link button
+    const copyButton = activityCard.querySelector(".copy-link-button");
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(`${shareText} ${pageUrl}`);
+        copyButton.textContent = "✔";
+      } catch (error) {
+        copyButton.textContent = "✖";
+      }
+      setTimeout(() => (copyButton.textContent = "🔗"), 1500);
+    });
 
     // Add click handlers for delete buttons
     const deleteButtons = activityCard.querySelectorAll(".delete-participant");
