@@ -5,6 +5,7 @@
   --primary-light: #534bae;
   --primary-dark: #000051;
   --primary-text: #ffffff;
+  --heading-color: var(--primary);
 
   /* Secondary colors */
   --secondary: #ff6f00;
@@ -30,6 +31,28 @@
   --error-light: #ffebee;
   --info: #0c5460;
   --info-light: #d1ecf1;
+}
+
+body.dark-mode {
+  color-scheme: dark;
+  --background: #12151e;
+  --surface: #202532;
+  --text-primary: #f0f1f5;
+  --text-secondary: #c4c9d4;
+  --border: #485062;
+  --border-light: #363e4e;
+  --border-focus: #7a849a;
+  --heading-color: #b8c2ff;
+}
+
+body.dark-mode input:not([type="hidden"]) {
+  background-color: var(--background);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+body.dark-mode input::placeholder {
+  color: var(--text-secondary);
 }
 
 * {
@@ -91,7 +114,7 @@ section h3 {
   margin-bottom: 15px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
-  color: var(--primary);
+  color: var(--heading-color);
   font-size: 1.1rem;
 }
 
@@ -113,7 +136,7 @@ section h3 {
   margin-bottom: 15px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
-  color: var(--primary);
+  color: var(--heading-color);
   font-size: 1.1rem;
 }
 
@@ -171,7 +194,7 @@ section h3 {
 
 .activity-card h4 {
   margin-bottom: 8px;
-  color: var(--primary);
+  color: var(--heading-color);
   font-size: 1rem;
   letter-spacing: 0.3px;
   padding-bottom: 6px;
@@ -246,7 +269,7 @@ section h3 {
 }
 
 .participants-list h5 {
-  color: var(--primary);
+  color: var(--heading-color);
   margin-bottom: 5px;
   font-size: 0.8em;
 }
@@ -445,7 +468,7 @@ button {
 
 /* Login modal specific styling */
 #login-modal .modal-content h3 {
-  color: var(--primary);
+  color: var(--heading-color);
   font-size: 1.2rem;
   margin-bottom: 15px;
   text-align: center;
@@ -617,6 +640,17 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  #user-controls {
+    position: static;
+    align-self: flex-end;
+    margin: 0 15px 8px;
+  }
 }
 
 #user-status {
@@ -696,4 +730,19 @@ footer {
 .share-button:hover {
   background: #e8eaf6;
   border-color: #1a237e;
+}
+
+body.dark-mode .share-label {
+  color: var(--text-secondary);
+}
+
+body.dark-mode .share-button {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+body.dark-mode .share-button:hover {
+  background: var(--border-light);
+  border-color: var(--border-focus);
 }
